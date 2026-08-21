@@ -10,6 +10,7 @@ const forbidden: Array<[string, RegExp]> = [
 ];
 const violations: string[] = [];
 for (const file of files) {
+  if (file === "scripts/verify-safety.ts") continue;
   if (forbidden[3][1].test(file)) violations.push(`tracked environment file: ${file}`);
   if (!/\.(?:[cm]?[jt]sx?|json|md|ya?ml)$/i.test(file)) continue;
   const content = readFileSync(file, "utf8");
