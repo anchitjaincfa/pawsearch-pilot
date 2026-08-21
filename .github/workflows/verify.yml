@@ -25,7 +25,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
       - name: Confirm repository is private
         run: test "$(gh api repos/${GITHUB_REPOSITORY} --jq .private)" = true
       - name: Install dependencies
